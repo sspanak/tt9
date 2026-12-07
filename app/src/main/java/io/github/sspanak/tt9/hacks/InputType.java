@@ -93,11 +93,13 @@ public class InputType extends StandardInputType {
 	 * isAndroid15ContactsField
 	 * "First Name" and "Last Name" fields in Android 15+ are specified absolutely incorrectly.
 	 * Thank you for wasting my time, Google!
+	 * Bug reports (first two are missing):
+	 * <a href="https://github.com/sspanak/tt9/issues/1233">#1233</a>
 	 */
 	private boolean isAndroid15ContactsField() {
 		return
 			field != null && field.packageName.equals("com.google.android.contacts")
-			&& field.privateImeOptions != null && field.privateImeOptions.contains("requestPhoneticOutput");
+			&& field.inputType != android.text.InputType.TYPE_NULL;
 	}
 
 
