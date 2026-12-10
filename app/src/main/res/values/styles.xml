@@ -92,7 +92,7 @@
 	</style>
 
 	<style name="TTheme.Preferences.PageNavigation.Link" parent="TTheme.Preferences.PageNavigation.Link.Base">
-		<item name="android:textColor">?android:attr/textColorSecondary</item>
+		<item name="android:textColor">@color/prefs_added_words_edit_pagination_button</item>
 	</style>
 
 	<style name="TTheme.Preferences.PageNavigation.Link.Large" parent="TTheme.Preferences.PageNavigation.Link">

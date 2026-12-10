@@ -4,6 +4,11 @@
 -->
 <resources>
 	<!--*******************************************
+		Preferences
+	*******************************************-->
+	<color name="prefs_added_words_edit_pagination_button">@android:color/secondary_text_light</color>
+
+	<!--*******************************************
 		Keyboard
 	*******************************************-->
 
