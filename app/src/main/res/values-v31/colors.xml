@@ -12,6 +12,8 @@
 	<color name="prefs_page_background">@color/material_dynamic_neutral95</color>
 	<color name="prefs_category_title_color">@color/material_dynamic_primary40</color>
 
+	<color name="prefs_added_words_edit_pagination_button">@color/material_dynamic_secondary40</color>
+
 	<!--*******************************************
 		Keyboard
 	*******************************************-->
