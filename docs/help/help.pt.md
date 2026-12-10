@@ -40,7 +40,7 @@ Clique no ícone de inicialização do Traditional T9.
 #### Método 3 (usando um teclado físico)
 - Comece a digitar em um campo de texto ou número para ativar o TT9.
 - Abra a lista de comandos usando o botão de ferramentas na tela ou pressionando a tecla de atalho atribuída [Padrão: Segure ✱].
-- Pressione a tecla 2.
+- Pressione a tecla 9.
 
 ### Navegando nas Configurações
 Se você tem um dispositivo com teclado físico, há duas formas de navegar nas Configurações.
@@ -60,8 +60,6 @@ Lembre-se de que recarregar um dicionário redefinirá a popularidade das sugest
 #### Carregamento Automático de Dicionário
 
 Se você pular ou esquecer de carregar um dicionário na tela de Configurações, isso acontecerá automaticamente mais tarde, ao abrir um aplicativo onde é possível digitar e alternar para o Modo Preditivo. Você será solicitado a esperar até que o processo seja concluído e, após isso, poderá começar a digitar imediatamente.
-
-Se você excluir um ou mais dicionários, eles NÃO serão recarregados automaticamente. Você terá que fazer isso manualmente. Somente dicionários de idiomas recentemente habilitados carregarão automaticamente.
 
 #### Excluindo um Dicionário
 Se você parou de usar os idiomas X ou Y, pode desativá-los e usar "Excluir Não Selecionados" para liberar espaço de armazenamento.
@@ -155,7 +153,7 @@ _**Nota**: Para enviar mensagens com a tecla OK em aplicativos de bate-papo, ace
 Adiciona uma nova palavra ao dicionário para o idioma atual.
 
 #### Tecla Editar Palavra:
-Edita a palavra onde o cursor de texto está localizado.
+Edita a palavra sob o cursor de texto ao dicionário do idioma atual.
 
 No modo de edição, você tem as seguintes opções:
 - **Pressione a tecla 1-9:** Substitui a letra atualmente selecionada por outra.
@@ -180,7 +178,7 @@ Em telefones com uma tecla combinada “Excluir/Voltar”, essa tecla será sele
 
 _**Nota**: Usar “Voltar” como retorno não funciona em todos os aplicativos, especialmente no Firefox, Spotify e Termux, pois esses aplicativos podem redefinir a função da tecla. Como "Voltar" tem um papel especial no Android, seu uso é limitado pelo sistema._
 
-_**Nota 2**: Manter a tecla "Voltar" pressionada sempre aciona a ação padrão do sistema (por exemplo, exibir a lista de aplicativos em execução)._
+_**Nota 2**: Em alguns dispositivos, manter a tecla "Voltar" pressionada sempre aciona a ação padrão do sistema (por exemplo, exibir a lista de aplicativos em execução)._
 
 _Nesses casos, você pode atribuir outra tecla (todas as outras estão disponíveis) ou usar o retorno de tela._
 
