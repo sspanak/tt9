@@ -40,7 +40,7 @@ Tippen Sie auf das Traditional T9-Symbol.
 #### Methode 3 (mit physischer Tastatur)
 - Beginnen Sie in einem Text- oder Zahlenfeld zu tippen, um TT9 zu aktivieren.
 - Öffnen Sie die Befehlsliste über die Bildschirmtools-Taste oder durch Drücken der zugewiesenen Hotkey-Taste [Standard: Halten ✱].
-- Drücken Sie die 2-Taste.
+- Drücken Sie die 9-Taste.
 
 ### Navigation in den Einstellungen
 Wenn Sie ein Gerät mit physischer Tastatur haben, gibt es zwei Möglichkeiten zur Navigation in den Einstellungen.
@@ -60,8 +60,6 @@ Das Neuladen eines Wörterbuchs setzt die Beliebtheit von Vorschlägen auf die W
 #### Automatisches Laden von Wörterbüchern
 
 Falls Sie das Laden eines Wörterbuchs im Einstellungsbildschirm überspringen oder vergessen, wird dies automatisch geschehen, wenn Sie in einer Anwendung den prädiktiven Modus aktivieren. Sie werden gebeten, zu warten, bis das Laden abgeschlossen ist, und können dann direkt mit dem Tippen beginnen.
-
-Gelöschte Wörterbücher werden NICHT automatisch neu geladen. Sie müssen dies manuell durchführen. Nur Wörterbücher für neu aktivierte Sprachen werden automatisch geladen.
 
 #### Wörterbuch löschen
 Falls Sie Sprachen X oder Y nicht mehr verwenden, können Sie diese deaktivieren und auch „Nicht ausgewählte löschen“ verwenden, um Speicherplatz freizugeben.
@@ -152,7 +150,7 @@ _**Hinweis:** Um Nachrichten in Chat-Anwendungen mit der OK-Taste zu senden, geh
 ### Funktionstasten
 
 #### Wort hinzufügen Taste:
-Fügt ein neues Wort zum Wörterbuch für die aktuelle Sprache hinzu.
+Fügt das Wort unter dem Textcursor dem Wörterbuch der aktuellen Sprache hinzu.
 
 #### Wort bearbeiten Taste:
 Bearbeitet das Wort, an dem sich der Textcursor befindet.
@@ -180,7 +178,7 @@ Auf Telefonen, die eine kombinierte „Löschen“- und „Zurück“-Taste habe
 
 _**NB:** Die Verwendung der "Zurück"-Taste als Rückschritt funktioniert nicht in allen Anwendungen, insbesondere nicht in Firefox, Spotify und Termux. Diese können die Taste vollständig kontrollieren und ihre Funktion neu definieren, was bedeutet, dass sie das tut, was die App-Entwickler vorgesehen haben. Leider kann daran nichts geändert werden, da die „Zurück“-Taste in Android eine besondere Rolle spielt und deren Verwendung systembedingt eingeschränkt ist._
 
-_**NB 2:** Das Halten der „Zurück“-Taste löst immer die Standard-Systemaktion aus (d. h. zeigt die Liste der laufenden Anwendungen an)._
+_**NB 2:** Auf manchen Geräten das Halten der „Zurück“-Taste löst immer die Standard-Systemaktion aus (d. h. zeigt die Liste der laufenden Anwendungen an)._
 
 _In diesen Fällen können Sie eine andere Taste zuweisen (alle anderen Tasten sind voll nutzbar) oder die Rückschritt-Taste auf dem Bildschirm verwenden._
 

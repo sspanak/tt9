@@ -40,7 +40,7 @@ Cliquez sur l'icône de lancement de Traditional T9.
 #### Méthode 3 (avec un clavier physique)
 - Commencez à taper dans un champ de texte ou de numéro pour activer TT9.
 - Ouvrez la liste de commandes en utilisant le bouton d'outils à l'écran ou en appuyant sur la touche de raccourci attribuée [par défaut : Maintenez ✱].
-- Appuyez sur la touche 2.
+- Appuyez sur la touche 9.
 
 ### Naviguer dans les paramètres
 Si vous disposez d'un clavier matériel, il existe deux manières de naviguer dans les paramètres.
@@ -60,8 +60,6 @@ Gardez à l’esprit que le rechargement d'un dictionnaire réinitialisera la po
 #### Chargement automatique du dictionnaire
 
 Si vous oubliez de charger un dictionnaire depuis l'écran des paramètres, cela se fera automatiquement plus tard, lorsque vous ouvrirez une application dans laquelle vous pouvez taper et que vous passerez en mode prédictif. Vous serez invité à patienter pendant le chargement, et après cela, vous pourrez commencer à taper immédiatement.
-
-Si vous supprimez un ou plusieurs dictionnaires, ils ne se rechargeront PAS automatiquement. Vous devrez le faire manuellement. Seuls les dictionnaires pour les langues nouvellement activées se chargeront automatiquement.
 
 #### Suppression d'un dictionnaire
 Si vous avez cessé d'utiliser les langues X ou Y, vous pouvez les désactiver et utiliser l'option « Supprimer les non-sélectionnés » pour libérer de l'espace de stockage.
@@ -152,7 +150,7 @@ _**Remarque** : Pour envoyer des messages avec la touche OK dans les application
 ### Touches de fonction
 
 #### Touche Ajouter un Mot :
-Ajoute un nouveau mot au dictionnaire pour la langue actuelle.
+Ajoute le mot sous le curseur au dictionnaire de la langue actuelle.
 
 #### Touche Modifier un Mot :
 Modifie le mot à l'endroit où se trouve le curseur de texte.
@@ -180,7 +178,7 @@ Sur les téléphones avec une touche combinée "Supprimer"/"Retour", cette touch
 
 _**NB** : Utiliser "Retour" comme retour arrière ne fonctionne pas dans toutes les applications, notamment Firefox, Spotify, et Termux, car ces applications peuvent redéfinir la fonction de la touche. "Retour" ayant un rôle spécial dans Android, son usage est limité par le système._
 
-_**NB 2** : Maintenir la touche "Retour" déclenche toujours l’action système par défaut (par exemple, afficher la liste des applications en cours)._
+_**NB 2** : Sur certains appareils, maintenir la touche "Retour" déclenche toujours l’action système par défaut (par exemple, afficher la liste des applications en cours)._
 
 _Dans ces cas, vous pouvez attribuer une autre touche (toutes les autres sont utilisables) ou utiliser le retour arrière à l’écran._
 
