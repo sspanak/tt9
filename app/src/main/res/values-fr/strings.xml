@@ -244,6 +244,7 @@
 	<string name="key_chars_key_1">Touche #1</string>
 	<string name="key_chars_key_0">Touche #0</string>
 	<string name="fn_key_order_restore_default">Restaurer l’ordre par défaut</string>
+	<string name="edit">Modifier</string>
 	<string name="language">Langue</string>
 	<string name="key_chars_error_only_letters_allowed">Seules les lettres sont autorisées.</string>
 	<string name="key_chars_error_repeating_letters_not_allowed">Les lettres répétées ne sont pas autorisées.</string>
