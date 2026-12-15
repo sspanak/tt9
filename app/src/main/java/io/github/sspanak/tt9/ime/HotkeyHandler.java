@@ -94,7 +94,12 @@ public abstract class HotkeyHandler extends CommandHandler {
 			return true;
 		}
 
-		autoAddWord(null, textField.getStringBeforeCursor(), false); // the word at the end of the message
+		// The last word of a message may not be followed by punctuation. Accepting the last letter
+		// with OK is not a word boundary, OK also confirms letters mid-word, so this is the only
+		// point where we know the word is complete. Read the text only when it will be used.
+		if (InputModeKind.isABC(mInputMode) && settings.getAutoAddWords()) {
+			autoAddWord(null, textField.getStringBeforeCursor(), false);
+		}
 
 		int action = appHacks.getEditorAction(settings);
 
