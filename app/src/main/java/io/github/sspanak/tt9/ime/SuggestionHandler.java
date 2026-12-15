@@ -12,9 +12,11 @@ import androidx.annotation.WorkerThread;
 import java.util.ArrayList;
 
 import io.github.sspanak.tt9.R;
+import io.github.sspanak.tt9.db.DataStore;
 import io.github.sspanak.tt9.db.words.DictionaryLoader;
 import io.github.sspanak.tt9.ime.helpers.SuggestionOps;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
+import io.github.sspanak.tt9.languages.LanguageKind;
 import io.github.sspanak.tt9.ui.UI;
 import io.github.sspanak.tt9.util.Text;
 import io.github.sspanak.tt9.util.TextTools;
@@ -72,8 +74,57 @@ abstract public class SuggestionHandler extends TypingHandler {
 		);
 		mInputMode.determineNextWordTextCase(surroundingText[0], -1);
 		mindReader.setContext(mInputMode, mLanguage, surroundingText, lastWord);
+		autoAddWord(lastWord, surroundingText[0], false);
 
 		return surroundingText;
+	}
+
+
+	/**
+	 * Silently adds the word before the cursor to the dictionary: in ABC mode, when the accepted
+	 * character is a space or punctuation, and after editing a word. "beforeCursor" is the text
+	 * already fetched for auto-assistance, so nothing extra is read from the text field.
+	 * Capitalized words at the start of a sentence are stored in lowercase.
+	 */
+	protected void autoAddWord(@Nullable String acceptedText, @NonNull String beforeCursor, boolean wasRecomposing) {
+		if (
+			!(wasRecomposing || InputModeKind.isABC(mInputMode))
+			|| !settings.getAutoAddWords()
+			|| !settings.getPredictiveMode()
+			|| mLanguage == null || mLanguage.isTranscribed() || !mLanguage.hasSpaceBetweenWords()
+			|| DictionaryLoader.isRunning()
+		) {
+			return;
+		}
+
+		// same as TextField.getSurroundingWordParts()
+		final boolean keepApostrophe = LanguageKind.isHebrew(mLanguage) || LanguageKind.isUkrainian(mLanguage);
+		final boolean keepQuote = LanguageKind.isHebrew(mLanguage);
+
+		String before = beforeCursor.replaceFirst("\\s+$", ""); // auto-space may have added one
+		if (!wasRecomposing && acceptedText != null) {
+			if (!new Text(mLanguage, acceptedText).subStringEndingAlphanumeric(keepApostrophe, keepQuote).isEmpty()) {
+				return; // a letter, the word is not finished yet
+			}
+			if (before.endsWith(acceptedText)) {
+				before = before.substring(0, before.length() - acceptedText.length());
+			}
+		}
+
+		String word = new Text(mLanguage, before).subStringEndingAlphanumeric(keepApostrophe, keepQuote);
+		if (word.length() < 2) {
+			return;
+		}
+
+		String textBeforeWord = before.substring(0, before.length() - word.length());
+		boolean isStartOfSentence = textBeforeWord.isEmpty() || textBeforeWord.endsWith("\n") || Text.isStartOfSentence(textBeforeWord);
+
+		Text text = new Text(mLanguage, word);
+		if (isStartOfSentence && text.isCapitalized()) {
+			word = text.toLowerCase();
+		}
+
+		DataStore.put((result) -> {}, mLanguage, word, false);
 	}
 
 
@@ -85,6 +136,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 
 
 	public void onAcceptSuggestionManually(String word, int fromKey) {
+		final boolean wasRecomposing = InputModeKind.isRecomposing(mInputMode); // accepting ends recomposing
 		mInputMode.onAcceptSuggestion(word);
 		if (Clipboard.contains(word)) {
 			Clipboard.copy(this, word);
@@ -102,6 +154,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 			updateShiftState(surroundingText[0], false, false);
 			resetKeyRepeat();
 			guessNextWord(surroundingText, word);
+			autoAddWord(word, surroundingText[0], wasRecomposing);
 		}
 
 		if (!Characters.getSpace(mLanguage).equals(word)) {

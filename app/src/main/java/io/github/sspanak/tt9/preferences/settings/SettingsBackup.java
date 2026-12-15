@@ -45,6 +45,7 @@ import io.github.sspanak.tt9.preferences.screens.keypad.SwitchAllowSystemTapSoun
 import io.github.sspanak.tt9.preferences.screens.keypad.SwitchHapticFeedback;
 import io.github.sspanak.tt9.preferences.screens.keypad.SwitchUpsideDownKeys;
 import io.github.sspanak.tt9.preferences.screens.languages.SwitchAddWordsWithoutConfirmation;
+import io.github.sspanak.tt9.preferences.screens.languages.SwitchAutoAddWords;
 import io.github.sspanak.tt9.preferences.screens.languages.SwitchRaiseImportLimits;
 import io.github.sspanak.tt9.preferences.screens.modeAbc.DropDownAbcAutoAcceptTime;
 import io.github.sspanak.tt9.preferences.screens.modePredictive.DropDownPredictiveAutoAcceptTime;
@@ -66,6 +67,7 @@ public class SettingsBackup extends SettingsStatic {
 	protected Map<String, JSONObject> getExportableKeys() throws JSONException {
 		HashMap<String, JSONObject> keys = new HashMap<>() {{
 			put(SwitchAddWordsWithoutConfirmation.NAME, new JSONObject().put("t", "boolean").put("v", getAddWordsNoConfirmation()));
+			put(SwitchAutoAddWords.NAME, new JSONObject().put("t", "boolean").put("v", getAutoAddWords()));
 			put(SwitchRaiseImportLimits.NAME, new JSONObject().put("t", "boolean").put("v", getRaiseImportLimits()));
 			put(DropDownColorScheme.NAME, new JSONObject().put("t", "string").put("v", getColorSchemeId()));
 			put("pref_hold_to_type", new JSONObject().put("t", "boolean").put("v", getHoldToType()));
