@@ -87,6 +87,8 @@
 	<string name="pref_numpad_width">Plotis</string>
 	<string name="pref_one_key_emoji_simple">Trumpas sąrašas</string>
 	<string name="pref_predict_top_words_summary">Įsimena dažnai vartojamus žodžius, kad pagerintų pasiūlymų tikslumą.</string>
+	<string name="pref_rank_words_by_usage">Rikiuoti žodžius pagal vartojimą</string>
+	<string name="pref_rank_words_by_usage_summary">Pirmiausia siūlo dažniausiai rašomą žodį, o ne paskutinį pasirinktą.</string>
 	<string name="pref_predict_word_pairs">Išmokti žodžių poras</string>
 	<string name="pref_predict_word_pairs_summary">Įsiminti dažnai naudojamas frazes, kad pagerintumėte žodžių pasiūlymus.</string>
 	<string name="pref_predictive_auto_accept">Automatinis žodžių pasirinkimas</string>

@@ -41,6 +41,8 @@
 	<string name="pref_numpad_width">Largeur</string>
 	<string name="pref_one_key_emoji_simple">Liste courte</string>
 	<string name="pref_predict_top_words_summary">Mémorise les mots les plus utilisés pour améliorer la précision des suggestions.</string>
+	<string name="pref_rank_words_by_usage">Trier les mots par utilisation</string>
+	<string name="pref_rank_words_by_usage_summary">Propose d\'abord le mot que vous tapez le plus souvent, au lieu du dernier sélectionné.</string>
 	<string name="pref_predict_word_pairs">Mémoriser les paires de mots</string>
 	<string name="pref_predict_word_pairs_summary">Apprendre des phrases couramment utilisées pour améliorer les suggestions.</string>
 	<string name="pref_predictive_auto_accept">Sélection automatique des mots</string>
