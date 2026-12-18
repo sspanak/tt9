@@ -282,7 +282,13 @@ public class WordPredictions extends Predictions {
 		}
 
 		pairWithPreviousWord(word, sequence, previousSequence);
-		if (!isSpecialCharSequence) {
+		if (isSpecialCharSequence) {
+			return;
+		}
+
+		if (settings.getRankWordsByUsage()) {
+			incrementWordFrequency(word, sequence);
+		} else {
 			makeTopWord(word, sequence);
 		}
 	}
@@ -290,14 +296,9 @@ public class WordPredictions extends Predictions {
 
 	/**
 	 * Update the priority only if the user has selected the word, not when we have enforced it
-	 * because it is in a popular word pair. When ranking by usage, the word is counted in either case,
-	 * because the user has typed it.
+	 * because it is in a popular word pair.
 	 */
 	protected void makeTopWord(String word, String sequence) {
-		if (incrementWordFrequency(word, sequence)) {
-			return;
-		}
-
 		if (settings.getPredictTopWords() && !word.equals(lastEnforcedTopWord)) {
 			DataStore.makeTopWord(language, word, sequence);
 		}
@@ -306,15 +307,13 @@ public class WordPredictions extends Predictions {
 
 	/**
 	 * Increases the frequency of the given word by one usage, but only when ranking by usage is enabled.
-	 * Returns true if the frequency was incremented, false otherwise.
+	 * Unlike makeTopWord(), the word is counted even when we have enforced it because it is in
+	 * a popular word pair, because the user has still typed it.
 	 */
-	protected boolean incrementWordFrequency(String word, String sequence) {
-		if (!settings.getRankWordsByUsage()) {
-			return false;
+	protected void incrementWordFrequency(String word, String sequence) {
+		if (settings.getRankWordsByUsage()) {
+			DataStore.incrementWordFrequency(language, word, sequence);
 		}
-
-		DataStore.incrementWordFrequency(language, word, sequence);
-		return true;
 	}
 
 
