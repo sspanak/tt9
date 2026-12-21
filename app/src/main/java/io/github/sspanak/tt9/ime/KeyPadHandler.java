@@ -52,6 +52,10 @@ abstract class KeyPadHandler extends UiHandler {
 			return super.onKeyDown(keyCode, event);
 		}
 
+		if (Key.isNumber(keyCode)) {
+			Key.setHandled(keyCode, false);
+		}
+
 		if (shouldBeOff()) {
 			return false;
 		}
@@ -70,6 +74,7 @@ abstract class KeyPadHandler extends UiHandler {
 		// start tracking key hold
 		if (Key.isNumber(keyCode)) {
 			event.startTracking();
+			Key.setHandled(keyCode, true);
 			return true;
 		}
 		else if (getFinalContext().isHoldHotkey(-keyCode)) {
@@ -148,7 +153,7 @@ abstract class KeyPadHandler extends UiHandler {
 			return super.onKeyUp(keyCode, event);
 		}
 
-		if (shouldBeOff()) {
+		if (shouldBeOff() || (Key.isNumber(keyCode) && !Key.isHandled(keyCode))) {
 			return false;
 		}
 
