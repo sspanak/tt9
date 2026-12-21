@@ -74,7 +74,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 		);
 		mInputMode.determineNextWordTextCase(surroundingText[0], -1);
 		mindReader.setContext(mInputMode, mLanguage, surroundingText, lastWord);
-		autoAddWord(lastWord, surroundingText[0], false);
+		autoAddWord(lastWord, surroundingText[0]);
 
 		return surroundingText;
 	}
@@ -86,9 +86,9 @@ abstract public class SuggestionHandler extends TypingHandler {
 	 * already fetched for auto-assistance, so nothing extra is read from the text field.
 	 * Capitalized words at the start of a sentence are stored in lowercase.
 	 */
-	protected void autoAddWord(@Nullable String acceptedText, @NonNull String beforeCursor, boolean wasRecomposing) {
+	public void autoAddWord(@Nullable String acceptedText, @Nullable String beforeCursor) {
 		if (
-			!(wasRecomposing || InputModeKind.isABC(mInputMode))
+			!(InputModeKind.isRecomposing(mInputMode) || InputModeKind.isABC(mInputMode))
 			|| !settings.getAutoAddWords()
 			|| !settings.getPredictiveMode()
 			|| mLanguage == null || mLanguage.isTranscribed() || !mLanguage.hasSpaceBetweenWords()
@@ -97,12 +97,14 @@ abstract public class SuggestionHandler extends TypingHandler {
 			return;
 		}
 
+		beforeCursor = beforeCursor == null ? textField.getStringBeforeCursor() : beforeCursor;
+
 		// same as TextField.getSurroundingWordParts()
 		final boolean keepApostrophe = LanguageKind.isHebrew(mLanguage) || LanguageKind.isUkrainian(mLanguage);
 		final boolean keepQuote = LanguageKind.isHebrew(mLanguage);
 
 		String before = beforeCursor.replaceFirst("\\s+$", ""); // auto-space may have added one
-		if (!wasRecomposing && acceptedText != null) {
+		if (!InputModeKind.isRecomposing(mInputMode) && acceptedText != null) {
 			if (!new Text(mLanguage, acceptedText).subStringEndingAlphanumeric(keepApostrophe, keepQuote).isEmpty()) {
 				return; // a letter, the word is not finished yet
 			}
@@ -136,7 +138,6 @@ abstract public class SuggestionHandler extends TypingHandler {
 
 
 	public void onAcceptSuggestionManually(String word, int fromKey) {
-		final boolean wasRecomposing = InputModeKind.isRecomposing(mInputMode); // accepting ends recomposing
 		mInputMode.onAcceptSuggestion(word);
 		if (Clipboard.contains(word)) {
 			Clipboard.copy(this, word);
@@ -154,7 +155,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 			updateShiftState(surroundingText[0], false, false);
 			resetKeyRepeat();
 			guessNextWord(surroundingText, word);
-			autoAddWord(word, surroundingText[0], wasRecomposing);
+			autoAddWord(word, surroundingText[0]);
 		}
 
 		if (!Characters.getSpace(mLanguage).equals(word)) {

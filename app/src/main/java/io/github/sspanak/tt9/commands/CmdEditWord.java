@@ -59,7 +59,10 @@ public class CmdEditWord implements Command {
 
 		tt9.setInputMode(InputMode.MODE_RECOMPOSING);
 		if (tt9.getInputMode().setWordStem(word, false)) {
-			((ModeRecomposing) tt9.getInputMode()).setOnFinishListener(() -> tt9.setInputMode(previousMode));
+			((ModeRecomposing) tt9.getInputMode()).setOnFinishListener(() -> {
+				tt9.autoAddWord(null, null);
+				tt9.setInputMode(previousMode);
+			});
 			tt9.getSuggestions(0, "", null);
 		} else {
 			tt9.getTextField().finishComposingText();
