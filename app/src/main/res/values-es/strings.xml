@@ -5,6 +5,8 @@
 	<string name="function_toggle_predictive_mode">Alternar texto predictivo</string>
 	<string name="add_word_add">Agregar</string>
 	<string name="add_word_confirm">¿Agregar la palabra \"%1$s\" a %2$s?</string>
+	<string name="add_word_auto">Agregar palabras automáticamente</string>
+	<string name="add_word_auto_summary">Agrega automáticamente palabras nuevas en el modo ABC o al editar una palabra en Texto predictivo. Las palabras se agregan después de escribir un espacio o un signo de puntuación, o de pulsar OK. Las palabras al inicio de una oración se guardan en minúsculas.</string>
 	<string name="add_word_no_selection">Mueve el cursor dentro de una palabra para añadirla.</string>
 	<string name="add_word_blank">Palabra en blanco no agregada.</string>
 	<string name="pref_hold_to_type_summary">Permite escribir números o activar funciones de la app manteniendo pulsadas las teclas numéricas. Desactive si el dispositivo detecta erróneamente pulsaciones cortas como mantenidas.</string>
@@ -215,7 +217,7 @@
 	<string name="virtual_numpad_alignment_left">A la izquierda</string>
 	<string name="virtual_numpad_alignment_right">A la derecha</string>
 	<string name="function_select_keyboard">Cambiar el teclado</string>
-	<string name="add_word_no_confirmation">Añadir sin confirmación</string>
+	<string name="add_word_no_confirmation">Añadir sin diálogo de confirmación</string>
 	<string name="dictionary_import_canceled">Importación cancelada.</string>
 	<string name="dictionary_import_custom_words">Importar</string>
 	<string name="dictionary_import_custom_words_summary">Importar palabras de un CSV previamente exportado.</string>

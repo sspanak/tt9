@@ -12,6 +12,8 @@
 	<string name="function_toggle_predictive_mode">Perjungti nuspėjamumo režimą</string>
 	<string name="add_word_add">Pridėti</string>
 	<string name="add_word_confirm">Pridėti žodį \"%1$s\" į \"%2$s\" žodyną?</string>
+	<string name="add_word_auto">Automatiškai pridėti žodžius</string>
+	<string name="add_word_auto_summary">Automatiškai pridėti naujus žodžius ABC metodu arba redaguojant žodį nuspėjamojo įvedimo režimu. Žodžiai pridedami įvedus tarpą ar skyrybos ženklą arba paspaudus OK. Sakinio pradžioje esantys žodžiai išsaugomi mažosiomis raidėmis.</string>
 	<string name="add_word_no_selection">Perkelkite žymeklį prie žodžio kurį norite pridėti.</string>
 	<string name="add_word_blank">Negalima pridėti tuščio žodžio.</string>
 	<string name="add_word_exist">Žodis \"%1$s\" jau yra žodyne.</string>
@@ -224,7 +226,7 @@
 	<string name="virtual_numpad_alignment_left">Kairėje</string>
 	<string name="virtual_numpad_alignment_right">Dešinėje</string>
 	<string name="function_select_keyboard">Keisti klaviatūrą</string>
-	<string name="add_word_no_confirmation">Pridėti be patvirtinimo</string>
+	<string name="add_word_no_confirmation">Pridėti be patvirtinimo lango</string>
 	<string name="dictionary_import_canceled">Importavimas atšauktas.</string>
 	<string name="dictionary_import_custom_words">Importuoti</string>
 	<string name="dictionary_import_custom_words_summary">Importuoti žodžius iš anksčiau eksportuoto CSV.</string>

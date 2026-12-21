@@ -11,6 +11,8 @@
 	<string name="function_toggle_predictive_mode">החלפת מצב חיזוי</string>
 	<string name="add_word_add">הוסף</string>
 	<string name="add_word_confirm">האם להוסיף את המילה \"%1$s\" ל-%2$s?</string>
+	<string name="add_word_auto">הוספת מילים אוטומטית</string>
+	<string name="add_word_auto_summary">הוספה אוטומטית של מילים חדשות במצב אבג או בעת עריכת מילה במצב חיזוי. המילים מתווספות לאחר הקלדת רווח או סימן פיסוק, או לחיצה על OK. מילים בתחילת משפט נשמרות באותיות קטנות.</string>
 	<string name="add_word_no_selection">הזיזו את הסמן בתוך מילה כדי להוסיף אותה.</string>
 	<string name="add_word_blank">מילה ריקה לא נוספה</string>
 	<string name="add_word_exist">המילה \"%1$s\" כבר קיימת במילון.</string>
@@ -213,7 +215,7 @@
 	<string name="virtual_numpad_alignment_left">שמאלה</string>
 	<string name="virtual_numpad_alignment_right">ימינה</string>
 	<string name="function_select_keyboard">בחירת מקלדת</string>
-	<string name="add_word_no_confirmation">להוסיף ללא אישור</string>
+	<string name="add_word_no_confirmation">הוספה ללא חלון אישור</string>
 	<string name="dictionary_import_canceled">הייבוא בוטל.</string>
 	<string name="dictionary_import_custom_words">לְיַבֵּא</string>
 	<string name="dictionary_import_custom_words_summary">ייבוא מילים מקובץ CSV שיוצא קודם לכן.</string>

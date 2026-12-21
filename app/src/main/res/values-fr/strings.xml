@@ -9,6 +9,8 @@
 	<string name="accessibility_text_case_capital">mettre la première lettre en majuscule</string>
 	<string name="function_toggle_predictive_mode">Activer ou désactiver la saisie intuitive</string>
 	<string name="add_word_add">Ajouter</string>
+	<string name="add_word_auto">\tAjouter automatiquement des mots</string>
+	<string name="add_word_auto_summary">Ajouter automatiquement les nouveaux mots en saisie ABC ou lors de la modification d’un mot en saisie intuitive. Les mots sont ajoutés après la saisie d’un espace ou d’un signe de ponctuation, ou après un appui sur OK. Les mots en début de phrase sont enregistrés en minuscules.</string>
 	<string name="add_word_no_selection">Déplacez le curseur dans un mot pour l\'ajouter.</string>
 	<string name="add_word_blank">Mot vide non ajouté.</string>
 	<string name="add_word_exist">Le mot «%1$s» est déjà dans le dictionnaire.</string>
@@ -213,7 +215,7 @@
 	<string name="virtual_numpad_alignment_left">À gauche</string>
 	<string name="virtual_numpad_alignment_right">À droite</string>
 	<string name="function_select_keyboard">Choisir le clavier</string>
-	<string name="add_word_no_confirmation">Ajouter sans confirmation</string>
+	<string name="add_word_no_confirmation">Ajouter sans fenêtre de confirmation</string>
 	<string name="dictionary_import_canceled">Importation annulée.</string>
 	<string name="dictionary_import_custom_words">Importer</string>
 	<string name="dictionary_import_custom_words_summary">Importer des mots à partir d\'un fichier CSV précédemment exporté.</string>

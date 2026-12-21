@@ -9,6 +9,8 @@
 	<string name="accessibility_text_case_capital">первая буква заглавная</string>
 	<string name="function_toggle_predictive_mode">Переключить режим подсказки</string>
 	<string name="add_word_add">Добавить</string>
+	<string name="add_word_auto">Автоматически добавлять слова</string>
+	<string name="add_word_auto_summary">Автоматически добавлять новые слова в режиме АБВ или при редактировании слова в режиме подсказки. Слова добавляются после ввода пробела или знака препинания либо нажатия OK. Слова в начале предложения сохраняются строчными буквами.</string>
 	<string name="add_word_no_selection">Переместите курсор внутрь слова, чтобы добавить его.</string>
 	<string name="add_word_blank">Невозможно добавить слово.</string>
 	<string name="add_word_exist">Слово «%1$s» уже есть в словаре.</string>
@@ -215,7 +217,7 @@
 	<string name="virtual_numpad_alignment_left">Налево</string>
 	<string name="virtual_numpad_alignment_right">Направо</string>
 	<string name="function_select_keyboard">Выбор клавиатуры</string>
-	<string name="add_word_no_confirmation">Добавить без подтверждения</string>
+	<string name="add_word_no_confirmation">Добавить без окна подтверждения</string>
 	<string name="dictionary_import_canceled">Импорт отменён.</string>
 	<string name="dictionary_import_custom_words">Импортировать</string>
 	<string name="dictionary_import_custom_words_summary">Импортировать слова из ранее экспортированного CSV.</string>

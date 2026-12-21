@@ -9,6 +9,8 @@
 	<string name="function_toggle_predictive_mode">Tahminli modu değiştir</string>
 	<string name="add_word_add">Ekle</string>
 	<string name="add_word_confirm">\"%1$s\" kelimesi %2$s sözlüğe eklensin mi?</string>
+	<string name="add_word_auto">Kelimeleri Otomatik Ekle</string>
+	<string name="add_word_auto_summary">ABC Modu’nda veya Tahmin modunda bir kelimeyi düzenlerken yeni kelimeleri otomatik olarak ekle. Kelimeler, boşluk ya da noktalama işareti yazıldığında veya OK tuşuna basıldığında eklenir. Cümle başındaki kelimeler küçük harflerle kaydedilir.</string>
 	<string name="add_word_no_selection">Ekleme yapmak için imleci eklemek istediğiniz kelimeye götürün.</string>
 	<string name="add_word_blank">Boşluk eklenemedi.</string>
 	<string name="add_word_exist">\"%1$s\" kelimesi zaten kelime listesinde mevcut.</string>
@@ -217,7 +219,7 @@
 	<string name="virtual_numpad_alignment_left">Sola</string>
 	<string name="virtual_numpad_alignment_right">Sağa</string>
 	<string name="function_select_keyboard">Klavye seçimi</string>
-	<string name="add_word_no_confirmation">Onay olmadan ekle</string>
+	<string name="add_word_no_confirmation">Onay penceresi olmadan ekle</string>
 	<string name="dictionary_import_canceled">İçe aktarma iptal edildi.</string>
 	<string name="dictionary_import_custom_words">İçe Aktar</string>
 	<string name="dictionary_import_custom_words_summary">Daha önce dışa aktarılan bir CSV\'den kelimeleri içe aktar.</string>
