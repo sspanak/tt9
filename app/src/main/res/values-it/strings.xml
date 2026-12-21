@@ -11,6 +11,8 @@
 	<string name="function_toggle_predictive_mode">Attiva/disattiva scrittura facilitata</string>
 	<string name="add_word_add">Aggiungere</string>
 	<string name="add_word_confirm">Aggiungi la parola \"%1$s\" a %2$s?</string>
+	<string name="add_word_auto">Aggiungi automaticamente le parole</string>
+	<string name="add_word_auto_summary">Aggiungi automaticamente le nuove parole in modalità ABC o quando modifichi una parola in Scrittura facilitata. Le parole vengono aggiunte dopo aver digitato uno spazio o un segno di punteggiatura oppure dopo aver premuto OK. Le parole a inizio frase vengono salvate in minuscolo.</string>
 	<string name="add_word_no_selection">Sposta il cursore dentro un parola per aggiungerla.</string>
 	<string name="add_word_blank">Nessuna parola da aggiungere.</string>
 	<string name="add_word_exist">Parola “%1$s” già nel dizionario.</string>
@@ -198,7 +200,7 @@
 	<string name="virtual_numpad_alignment_center">Al centro</string>
 	<string name="virtual_numpad_alignment_left">A sinistra</string>
 	<string name="virtual_numpad_alignment_right">A destra</string>
-	<string name="add_word_no_confirmation">Aggiungere senza conferma</string>
+	<string name="add_word_no_confirmation">Aggiungi senza finestra di conferma</string>
 	<string name="dictionary_import_canceled">Importazione annullata.</string>
 	<string name="dictionary_import_custom_words">Importare</string>
 	<string name="dictionary_import_custom_words_summary">Importare parole da un CSV precedentemente esportato.</string>

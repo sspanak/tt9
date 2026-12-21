@@ -9,6 +9,8 @@
 	<string name="function_toggle_predictive_mode">Textvorhersage umschalten</string>
 	<string name="add_word_add">Hinzufügen</string>
 	<string name="add_word_confirm">Wort \"%1$s\" zu %2$s hinzufügen?</string>
+	<string name="add_word_auto">\tWörter automatisch hinzufügen</string>
+	<string name="add_word_auto_summary">Neue Wörter im ABC-Modus oder beim Bearbeiten eines Wortes in der Textvorerkennung automatisch hinzufügen. Wörter werden hinzugefügt, nachdem Sie ein Leerzeichen oder Satzzeichen eingegeben oder OK gedrückt haben. Wörter am Satzanfang werden kleingeschrieben gespeichert.</string>
 	<string name="add_word_no_selection">Bewegen Sie den Cursor innerhalb eines Wortes, um es hinzuzufügen.</string>
 	<string name="add_word_blank">Leeres Wort nicht hinzugefügt.</string>
 	<string name="add_word_exist">Das Wort \"%1$s\" ist bereits in Wörterbuch.</string>
@@ -200,7 +202,7 @@
 	<string name="function_next_language">Nächste Sprache</string>
 	<string name="function_next_mode">Nächster Eingabemodus</string>
 	<string name="function_select_keyboard">Tastaturauswahl</string>
-	<string name="add_word_no_confirmation">Ohne Bestätigung hinzufügen</string>
+	<string name="add_word_no_confirmation">Ohne Bestätigungsdialog hinzufügen</string>
 	<string name="dictionary_import_canceled">Import abgebrochen.</string>
 	<string name="dictionary_import_custom_words">Importieren</string>
 	<string name="dictionary_import_custom_words_summary">Wörter aus einer zuvor exportierten CSV-Datei importieren.</string>

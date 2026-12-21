@@ -12,6 +12,8 @@
 	<string name="function_toggle_predictive_mode">Перемкнути предиктивний режим</string>
 	<string name="add_word_add">Додати</string>
 	<string name="add_word_confirm">Додати слово \"%1$s\" в %2$s?</string>
+	<string name="add_word_auto">Автоматично додавати слова</string>
+	<string name="add_word_auto_summary">Автоматично додавати нові слова в режимі АБВ або під час редагування слова в предиктивному режимі. Слова додаються після введення пробілу чи розділового знака або натискання OK. Слова на початку речення зберігаються малими літерами.</string>
 	<string name="add_word_no_selection">Перемістіть курсор у слово, щоб додати його.</string>
 	<string name="add_word_blank">Пусте слово не додано.</string>
 	<string name="add_word_exist">Слово \"%1$s\" вже існує у словнику.</string>
@@ -226,7 +228,7 @@
 	<string name="virtual_numpad_alignment_left">Ліворуч</string>
 	<string name="virtual_numpad_alignment_right">Праворуч</string>
 	<string name="function_select_keyboard">Змінити клавіатуру</string>
-	<string name="add_word_no_confirmation">Додати без підтвердження</string>
+	<string name="add_word_no_confirmation">\tДодати без вікна підтвердження</string>
 	<string name="dictionary_import_canceled">Імпорт скасовано.</string>
 	<string name="dictionary_import_custom_words">Імпортувати</string>
 	<string name="dictionary_import_custom_words_summary">Імпортувати слова з раніше експортованого CSV.</string>

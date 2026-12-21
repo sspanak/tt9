@@ -30,7 +30,9 @@
 
 	<string name="add_word_add">Add</string>
 	<string name="add_word_confirm">Add word \"%1$s\" to %2$s?</string>
-	<string name="add_word_no_confirmation">Add Without Confirmation</string>
+	<string name="add_word_no_confirmation">Add Without Confirmation Popup</string>
+	<string name="add_word_auto">Automatically Add Words</string>
+	<string name="add_word_auto_summary">Automatically add new words in ABC mode or when editing a word in Predictive mode. Words are added after you type a space or punctuation, or press OK. Words at the start of a sentence are saved in lowercase.</string>
 	<string name="add_word_no_selection">Move the cursor inside a word to add it.</string>
 	<string name="add_word_not_available_in_language">Adding words is not possible in this language.</string>
 	<string name="add_word_blank">Blank word not added.</string>

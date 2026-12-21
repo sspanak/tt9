@@ -25,6 +25,7 @@ public class TextTools {
 	private static final Pattern IS_THAI_TEXT = Pattern.compile("[\\u0E00-\\u0E7F]+");
 	private static final Pattern NEXT_TO_WORD = Pattern.compile("\\b$");
 	private static final Pattern START_OF_SENTENCE = Pattern.compile("(?<!\\.)(^|[.?!؟¿¡])\\s+$");
+	private static final Pattern TRAILING_WHITESPACE = Pattern.compile("\\s+$");
 
 
 	public static boolean containsPunctuation(String str) {
@@ -162,6 +163,15 @@ public class TextTools {
 	}
 
 
+	/**
+	 * Returns true if a word typed after the given text would start a new sentence: at the start of
+	 * the text, after a newline or after a sentence-ending punctuation and a space.
+	 */
+	public static boolean isStartOfTextLineOrSentence(String str) {
+		return str == null || str.isEmpty() || str.endsWith("\n") || isStartOfSentence(str);
+	}
+
+
 	public static boolean isNextToWord(String str) {
 		return str != null && !str.equals(InputConnectionAsync.TIMEOUT_SENTINEL) && NEXT_TO_WORD.matcher(str).find();
 	}
@@ -205,5 +215,10 @@ public class TextTools {
 		}
 
 		return cleanList.toString();
+	}
+
+
+	public static String trimEnd(String str) {
+		return str == null ? null : TRAILING_WHITESPACE.matcher(str).replaceFirst("");
 	}
 }

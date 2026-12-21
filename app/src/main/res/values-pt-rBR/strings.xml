@@ -11,6 +11,8 @@
 	<string name="function_toggle_predictive_mode">Alternar modo preditivo</string>
 	<string name="add_word_add">Adicionar</string>
 	<string name="add_word_confirm">Adicionar a palavra \"%1$s\" a %2$s?</string>
+	<string name="add_word_auto">Adicionar palavras automaticamente</string>
+	<string name="add_word_auto_summary">Adicione novas palavras automaticamente no modo ABC ou ao editar uma palavra no Modo Predictivo. As palavras são adicionadas depois que você digita um espaço ou sinal de pontuação, ou pressiona OK. Palavras no início de uma frase são salvas em letras minúsculas.</string>
 	<string name="add_word_no_selection">Mova o cursor dentro de uma palavra para adicioná-la.</string>
 	<string name="add_word_blank">Palavra em branco, impossível adicionar.</string>
 	<string name="add_word_exist">Palavra \"%1$s\" já está registrada.</string>
@@ -215,7 +217,7 @@
 	<string name="virtual_numpad_alignment_left">À esquerda</string>
 	<string name="virtual_numpad_alignment_right">À direita</string>
 	<string name="function_select_keyboard">Mude o teclado</string>
-	<string name="add_word_no_confirmation">Adicionar sem confirmação</string>
+	<string name="add_word_no_confirmation">Adicionar sem janela de confirmação</string>
 	<string name="dictionary_import_canceled">Importação cancelada.</string>
 	<string name="dictionary_import_custom_words">Importar</string>
 	<string name="dictionary_import_custom_words_summary">Importar palavras de um CSV previamente exportado.</string>
