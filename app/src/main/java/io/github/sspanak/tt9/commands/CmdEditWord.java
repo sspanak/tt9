@@ -39,8 +39,8 @@ public class CmdEditWord implements Command {
 			return false;
 		}
 
-		final int previousMode = tt9.getInputMode().getId();
-		if (previousMode == InputMode.MODE_RECOMPOSING) {
+		final InputMode previousMode = tt9.getInputMode();
+		if (InputModeKind.isRecomposing(previousMode)) {
 			Logger.d(getClass().getSimpleName(), "Already in recomposing mode. Nothing to do.");
 			return true;
 		}
@@ -60,13 +60,13 @@ public class CmdEditWord implements Command {
 		tt9.setInputMode(InputMode.MODE_RECOMPOSING);
 		if (tt9.getInputMode().setWordStem(word, false)) {
 			((ModeRecomposing) tt9.getInputMode()).setOnFinishListener(() -> {
-				tt9.autoAddWord(null, null);
-				tt9.setInputMode(previousMode);
+				new CmdAutoAddWord().run(tt9);
+				tt9.setInputMode(previousMode.getId());
 			});
 			tt9.getSuggestions(0, "", null);
 		} else {
 			tt9.getTextField().finishComposingText();
-			tt9.setInputMode(previousMode);
+			tt9.setInputMode(previousMode.getId());
 			String languageName = tt9.getLanguage() != null ? tt9.getLanguage().getName() : "";
 			UI.toastShortSingle(
 				tt9,

@@ -406,6 +406,15 @@ public class Text extends TextTools {
 	}
 
 
+	/**
+	 * Returns the word at the end of the text. Apostrophes and quotes are considered part of the word
+	 * only in languages that use them as letters.
+	 */
+	public String subStringEndingWord() {
+		return subStringEndingAlphanumeric(LanguageKind.usesApostropheAsLetter(language), LanguageKind.usesQuoteAsLetter(language));
+	}
+
+
 	public String subStringStartingAlphanumeric(boolean keepApostrophe, boolean keepQuote) {
 		if (text == null || text.isEmpty()) {
 			return "";
@@ -426,6 +435,14 @@ public class Text extends TextTools {
 		Matcher matcher = pattern.matcher(text);
 
 		return matcher.find() ? matcher.group(1) : "";
+	}
+
+
+	/**
+	 * Returns the word at the start of the text. See subStringEndingWord().
+	 */
+	public String subStringStartingWord() {
+		return subStringStartingAlphanumeric(LanguageKind.usesApostropheAsLetter(language), LanguageKind.usesQuoteAsLetter(language));
 	}
 
 
