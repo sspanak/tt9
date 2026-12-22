@@ -40,7 +40,7 @@ Haz clic en el ícono del lanzador de T9 Tradicional.
 #### Método 3 (usando un teclado físico)
 - Empieza a escribir en un campo de texto o número para activar TT9.
 - Abre la lista de comandos usando el botón de herramientas en pantalla o presionando la tecla asignada [Por Defecto: Mantener presionado ✱].
-- Presiona la tecla 2.
+- Presiona la tecla 9.
 
 ### Navegando en la Configuración
 Si tienes un dispositivo con teclado físico, hay dos formas de navegar en la Configuración.
@@ -60,8 +60,6 @@ Ten en cuenta que recargar un diccionario restablecerá la popularidad de las su
 #### Carga automática de diccionarios
 
 Si omites o te olvidas de cargar un diccionario desde la pantalla de Configuración, se cargará automáticamente más tarde, cuando vayas a una aplicación donde puedas escribir y cambies al Modo Predictivo. Se te pedirá que esperes hasta que termine y después de eso, podrás comenzar a escribir de inmediato.
-
-Si eliminas uno o más diccionarios, NO se recargarán automáticamente. Tendrás que hacerlo manualmente. Solo se cargarán automáticamente los diccionarios de los idiomas recién habilitados.
 
 #### Eliminar un diccionario
 Si has dejado de usar los idiomas X o Y, podrías deshabilitarlos y también usar "Eliminar no seleccionados" para liberar algo de espacio de almacenamiento.
@@ -154,7 +152,7 @@ _**Nota 2:** Para enviar mensajes con OK en aplicaciones de mensajería, debes h
 ### Teclas de Función
 
 #### Tecla de Agregar Palabra:
-Agregar una nueva palabra al diccionario para el idioma actual.
+Agregar la palabra que se encuentra bajo el cursor al diccionario del idioma actual.
 
 #### Tecla de Editar Palabra:
 Editar la palabra donde está ubicado el cursor de texto.
@@ -182,7 +180,7 @@ En teléfonos que tienen una tecla combinada de "Eliminar"/"Atrás", esa tecla s
 
 _**NB:** Usar "Atrás" como retroceso no funciona en todas las aplicaciones, especialmente en Firefox, Spotify y Termux. Pueden tomar control total de la tecla y redefinir su función, lo que significa que hará lo que los autores de la aplicación pretendan. Desafortunadamente, no se puede hacer nada, porque "Atrás" juega un papel especial en Android y su uso está restringido por el sistema._
 
-_**NB 2:** Mantener presionada la tecla "Atrás" siempre activará la acción predeterminada del sistema (es decir, mostrar la lista de aplicaciones en ejecución)._
+_**NB 2:** En algunos dispositivos, al mantener presionada la tecla "Atrás" siempre activará la acción predeterminada del sistema (es decir, mostrar la lista de aplicaciones en ejecución)._
 
 _En estos casos, podría asignar otra tecla (todas las demás teclas son completamente utilizables), o usar el retroceso en pantalla._
 

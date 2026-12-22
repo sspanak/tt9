@@ -40,7 +40,7 @@ Traditional T9 kısayol simgesine tıklayın.
 #### Yöntem 3 (fiziksel klavye kullanarak)
 - Bir metin veya sayı alanında yazmaya başlayarak TT9'u uyandırın.
 - Ekran üzerindeki araçlar tușuna veya atanmış kısayola basarak komut listesini açın [Varsayılan: ✱ basılı tutun].
-- 2-tușuna basın.
+- 9-tușuna basın.
 
 ### Ayarlarda Gezinme
 Fiziksel tuş takımına sahip bir cihazınız varsa, Ayarlar’da gezinmenin iki yolu vardır.
@@ -60,8 +60,6 @@ Bir sözlüğü yeniden yüklemek öneri popülerliğini fabrika ayarlarına sı
 #### Otomatik Sözlük Yükleme
 
 Ayarlar ekranından bir sözlük yüklemeyi atlarsanız veya unutursanız, yazı yazabileceğiniz bir uygulamaya gidip Tahmin Moduna geçtiğinizde otomatik olarak yüklenecektir. Yükleme tamamlanana kadar beklemeniz istenecek ve ardından yazmaya başlayabilirsiniz.
-
-Bir veya daha fazla sözlüğü sildiğinizde, bunlar otomatik olarak yeniden yüklenmez. Bunu manuel olarak yapmanız gerekecektir. Sadece yeni etkinleştirilen dillerin sözlükleri otomatik olarak yüklenecektir.
 
 #### Bir Sözlüğü Silme
 X veya Y dillerini kullanmayı bıraktıysanız, bunları devre dışı bırakabilir ve depolama alanını boşaltmak için "Seçilmeyenleri Sil" seçeneğini kullanabilirsiniz.
@@ -152,7 +150,7 @@ _**Not:** Sohbet uygulamalarında mesajları OK tuşuyla göndermek için Ayarla
 ### Fonksiyon Tușları
 
 #### Kelime Ekle Tușu:
-Mevcut dil için sözlüğe yeni bir kelime ekleyin.
+İmlecin bulunduğu kelimeyi geçerli dilin sözlüğüne ekleyin.
 
 #### Kelime Düzenle Tușu:
 Metin imlecinin bulunduğu kelimeyi düzenler.
@@ -180,7 +178,7 @@ Telefonunuzda özel bir "Sil" veya "Temizle" tuşu varsa, Ayarlarda bir şey aya
 
 _**Not:** "Geri"yi backspace olarak kullanmak tüm uygulamalarda çalışmaz, özellikle Firefox, Spotify ve Termux gibi. Bu uygulamalar tuşun işlevini tamamen yeniden tanımlayabilirler. Maalesef "Geri" Android'de özel bir rol oynar ve sistemi tarafından kullanımı sınırlıdır._
 
-_**Not 2:** "Geri" tuşunu basılı tutmak her zaman varsayılan sistem işlemini tetikleyecektir (örneğin, çalışan uygulamalar listesini gösterir)._
+_**Not 2:** Bazı cihazlarda, "Geri" tuşunu basılı tutmak her zaman varsayılan sistem işlemini tetikleyecektir (örneğin, çalışan uygulamalar listesini gösterir)._
 
 _Bu durumlarda, başka bir tuş atayabilir (tüm diğer tuşlar tam anlamıyla kullanılabilir) veya ekran üzerindeki silme tuşunu kullanabilirsiniz._
 

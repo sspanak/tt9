@@ -40,7 +40,7 @@ Clicca sull'icona di avvio di Traditional T9.
 #### Metodo 3 (usando una tastiera fisica)
 - Inizia a digitare in un campo di testo o numero per attivare TT9.
 - Apri l'elenco dei comandi utilizzando il pulsante degli strumenti su schermo o premendo il tasto assegnato [Predefinito: Tenere premuto ✱].
-- Premi il tasto 2.
+- Premi il tasto 9.
 
 ### Navigare nelle Impostazioni
 Se hai un dispositivo con tastierino fisico, ci sono due modi per navigare nelle Impostazioni.
@@ -60,8 +60,6 @@ Ricorda che ricaricare un dizionario reimposta la popolarità dei suggerimenti a
 #### Caricamento Automatico del Dizionario
 
 Se salti o dimentichi di caricare un dizionario dalla schermata Impostazioni, il caricamento avverrà automaticamente quando apri un'applicazione dove puoi digitare e passi alla Modalità Predittiva. Verrà visualizzato un messaggio che ti chiederà di attendere il completamento del caricamento e poi potrai iniziare a digitare subito.
-
-Se cancelli uno o più dizionari, NON verranno ricaricati automaticamente. Dovrai farlo manualmente. Verranno ricaricati automaticamente solo i dizionari delle nuove lingue abilitate.
 
 #### Eliminazione di un Dizionario
 Se smetti di usare le lingue X o Y, puoi disabilitarle e anche usare "Cancella Non Selezionati" per liberare spazio di archiviazione.
@@ -152,7 +150,7 @@ _**Nota:** Per inviare messaggi con il tasto OK nelle applicazioni di chat, anda
 ### Tasti Funzione
 
 #### Tasto Aggiungi Parola:
-Aggiunge una nuova parola al dizionario per la lingua corrente.
+Aggiunge la parola sotto il cursore di testo al dizionario della lingua corrente.
 
 #### Tasto Modifica Parola:
 Modifica la parola in cui si trova il cursore di testo.
@@ -180,7 +178,7 @@ Su telefoni che hanno un tasto "Elimina"/"Indietro" combinato, quel tasto sarà 
 
 _**NB:** Usare "Indietro" come backspace non funziona in tutte le applicazioni, in particolare Firefox, Spotify e Termux. Possono assumere il pieno controllo del tasto e ridefinirne la funzione, significando che farà ciò che i creatori dell’app hanno deciso. Purtroppo, non è possibile fare nulla, poiché "Indietro" ha un ruolo speciale in Android e il suo utilizzo è limitato dal sistema._
 
-_**NB 2:** Tenendo premuto il tasto "Indietro" si attiverà sempre l'azione predefinita del sistema (cioè mostrare l’elenco delle applicazioni in esecuzione)._
+_**NB 2:** Su alcuni dispositivi, tenendo premuto il tasto "Indietro" si attiverà sempre l'azione predefinita del sistema (cioè mostrare l’elenco delle applicazioni in esecuzione)._
 
 _In questi casi, si potrebbe assegnare un altro tasto (tutti gli altri tasti sono completamente utilizzabili), oppure usare il tasto backspace su schermo._
 
