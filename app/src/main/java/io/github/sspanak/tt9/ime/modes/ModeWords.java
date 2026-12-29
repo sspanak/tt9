@@ -473,6 +473,10 @@ class ModeWords extends ModeCheonjiin {
 			textCase = displayTextCase;
 		} else if (isTyping) {
 			textCase = new Text(language, currentWord).getTextCase();
+			// Mixed case words, such as: "dB" or "iPhone", have no position in the list of allowed text cases.
+			// They are what we display instead of the capitalized form, so continue from there. Otherwise,
+			// it would be impossible to reach uppercase.
+			textCase = textCase == CASE_DICTIONARY ? CASE_CAPITALIZE : textCase;
 		} else {
 			textCase = getTextCase();
 		}
