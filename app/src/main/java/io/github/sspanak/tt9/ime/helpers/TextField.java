@@ -17,6 +17,7 @@ import io.github.sspanak.tt9.util.Text;
 
 public class TextField extends InputField {
 	@NonNull private CharSequence composingText = "";
+	private boolean isComposing = false;
 
 	private boolean isComposingSupported;
 	private final boolean isNonText;
@@ -257,6 +258,7 @@ public class TextField extends InputField {
 
 		if (success) {
 			composingText = text;
+			isComposing = true;
 		}
 
 		return success;
@@ -278,6 +280,7 @@ public class TextField extends InputField {
 
 		if (success) {
 			composingText = word;
+			isComposing = true;
 		}
 
 		return success ? word : "";
@@ -293,6 +296,7 @@ public class TextField extends InputField {
 		if (text != null && connection != null) {
 			connection.commitText(text, 1);
 			composingText = "";
+			isComposing = false;
 		}
 	}
 
@@ -300,6 +304,37 @@ public class TextField extends InputField {
 	@NonNull
 	public String getComposingText() {
 		return composingText.toString();
+	}
+
+
+	/**
+	 * Returns "true" if we are composing a word, but it is no longer before the cursor. This happens
+	 * when the app replaces the text on its own, for example, when the user selects an item from its
+	 * autocomplete list. When it is not possible to tell for sure (the connection timed out, or
+	 * the app reports no text), it returns "false".
+	 */
+	public boolean isComposingTextLost() {
+		if (!isComposing || !isComposingSupported || composingText.length() == 0) {
+			return false;
+		}
+
+		final String expected = composingText.toString();
+		final String before = getStringBeforeCursor(expected.length());
+
+		// ignore the text case, because some fields force their own
+		return
+			!before.isEmpty()
+			&& !before.equals(InputConnectionAsync.TIMEOUT_SENTINEL)
+			&& !before.equalsIgnoreCase(expected);
+	}
+
+
+	/**
+	 * Forgets the current composing text, without modifying the text in the app.
+	 */
+	public void discardComposingText() {
+		composingText = "";
+		isComposing = false;
 	}
 
 
@@ -313,6 +348,7 @@ public class TextField extends InputField {
 		}
 
 		composingText = text;
+		isComposing = true;
 
 		InputConnection connection = getConnection();
 		if (connection != null && isComposingSupported) {
@@ -335,6 +371,7 @@ public class TextField extends InputField {
 		}
 
 		composingText = text;
+		isComposing = true;
 
 		InputConnection connection = getConnection();
 		if (connection != null && isComposingSupported) {
@@ -351,6 +388,8 @@ public class TextField extends InputField {
 	 * Finish composing text or do nothing if the text field is invalid.
 	 */
 	public void finishComposingText() {
+		isComposing = false;
+
 		InputConnection connection = getConnection();
 		if (connection == null) {
 			return;
