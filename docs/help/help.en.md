@@ -40,7 +40,7 @@ Click on the Traditional T9 launcher icon.
 #### Method 3 (using a physical keyboard)
 - Start typing in a text or a number field to wake up TT9.
 - Open the commands list using the on-screen tools button or by pressing the assigned hotkey [Default: Hold ✱].
-- Press the 2-key.
+- Press the 9-key.
 
 ### Navigating Around the Settings
 If you have a device with a physical keypad, there are two ways of navigating around the Settings.
@@ -60,8 +60,6 @@ Have in mind reloading a dictionary will reset the suggestion popularity to the 
 #### Automatic Dictionary Loading
 
 If you skip or forget to load a dictionary from the Settings screen, it will happen automatically later, when you go to an application where you can type, and switch to Predictive Mode. You will be prompted to wait until it completes and after that, you can start typing right away.
-
-If you delete one or more dictionaries, they will NOT reload automatically. You will have to do so manually. Only dictionaries for newly enabled languages will load automatically.
 
 #### Deleting a Dictionary
 If you have stopped using languages X or Y, you could disable them and also use "Delete Unselected", to free some storage space.
@@ -152,7 +150,7 @@ _**Note:** To send messages with OK in chat applications, please go to Settings 
 ### Function Keys
 
 #### Add Word Key:
-Add a new word to the dictionary for the current language.
+Add the word under the text cursor to the dictionary for the current language.
 
 #### Edit Word Key:
 Edit the word where the text cursor is located.
@@ -180,7 +178,7 @@ On phones which have a combined "Delete"/"Back", that key will be selected autom
 
 _**NB:** Using "Back" as backspace does not work in all applications, most notably Firefox, Spotify, and Termux. They can take full control of the key and redefine its function, meaning it will do whatever the app authors intended. Unfortunately, nothing can be done, because "Back" plays a special role in Android and its usage is restricted by the system._
 
-_**NB 2:** Holding the "Back" key will always trigger the default system action (i.e. show the running applications list)._
+_**NB 2:** On some devices, holding the "Back" key will always trigger the default system action (i.e. show the running applications list)._
 
 _In these cases, you could assign another key (all other keys are fully usable), or use the on-screen backspace._
 
