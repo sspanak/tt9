@@ -183,8 +183,9 @@ class ModeWords extends ModeCheonjiin {
 			return null;
 		}
 
-		boolean includeApostrophes = LanguageKind.isUkrainian(language) || LanguageKind.isHebrew(language);
-		String previousWord = textField.getTextBeforeCursor(language, 50).getPreviousWord(includeApostrophes, false);
+		String previousWord = textField
+			.getTextBeforeCursor(language, 50)
+			.getPreviousWord(LanguageKind.usesApostropheAsLetter(language), false);
 		if (previousWord.length() < 2 || previousWord.contains(" ")) {
 			Logger.d(LOG_TAG, "Not recomposing invalid word: '" + previousWord + "'");
 			textCase = settings.getTextCase();

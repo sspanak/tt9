@@ -27,6 +27,17 @@ public class LanguageKind {
 			isVietnamese(language);
 	}
 
+
+	public static boolean usesApostropheAsLetter(Language language) {
+		return isHebrew(language) || isUkrainian(language);
+	}
+
+
+	public static boolean usesQuoteAsLetter(Language language) {
+		return isHebrew(language);
+	}
+
+
 	public static boolean usesSpaceAsPunctuation(Language language) {
 		return
 			(language != null && language.isTranscribed() && !LanguageKind.isKorean(language))

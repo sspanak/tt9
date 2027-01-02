@@ -45,6 +45,7 @@ import io.github.sspanak.tt9.preferences.screens.keypad.SwitchAllowSystemTapSoun
 import io.github.sspanak.tt9.preferences.screens.keypad.SwitchHapticFeedback;
 import io.github.sspanak.tt9.preferences.screens.keypad.SwitchUpsideDownKeys;
 import io.github.sspanak.tt9.preferences.screens.languages.SwitchAddWordsWithoutConfirmation;
+import io.github.sspanak.tt9.preferences.screens.languages.SwitchAutoAddWords;
 import io.github.sspanak.tt9.preferences.screens.languages.SwitchRaiseImportLimits;
 import io.github.sspanak.tt9.preferences.screens.modeAbc.DropDownAbcAutoAcceptTime;
 import io.github.sspanak.tt9.preferences.screens.modePredictive.DropDownPredictiveAutoAcceptTime;
@@ -66,13 +67,14 @@ public class SettingsBackup extends SettingsStatic {
 	protected Map<String, JSONObject> getExportableKeys() throws JSONException {
 		HashMap<String, JSONObject> keys = new HashMap<>() {{
 			put(SwitchAddWordsWithoutConfirmation.NAME, new JSONObject().put("t", "boolean").put("v", getAddWordsNoConfirmation()));
+			put(SwitchAutoAddWords.NAME, new JSONObject().put("t", "boolean").put("v", prefs.getBoolean(SwitchAutoAddWords.NAME, SwitchAutoAddWords.DEFAULT))); // this has a dependency, so we save the raw value instead of using the getter
 			put(SwitchRaiseImportLimits.NAME, new JSONObject().put("t", "boolean").put("v", getRaiseImportLimits()));
 			put(DropDownColorScheme.NAME, new JSONObject().put("t", "string").put("v", getColorSchemeId()));
 			put("pref_hold_to_type", new JSONObject().put("t", "boolean").put("v", getHoldToType()));
 			put("pref_allow_composing_text", new JSONObject().put("t", "boolean").put("v", getAllowComposingText()));
 			put("hack_auto_disable_composing", new JSONObject().put("t", "boolean").put("v", getAutoDisableComposing()));
 			put("hack_send_with_enter_in_chat_apps", new JSONObject().put("t", "boolean").put("v", getSendWithEnterInChatApps()));
-			put("pref_languages", new JSONObject().put("t", "set").put("v", new JSONArray((Set<?>) prefs.getStringSet("pref_languages", null)))); // double-check this
+			put("pref_languages", new JSONObject().put("t", "set").put("v", new JSONArray((Set<?>) prefs.getStringSet("pref_languages", null))));
 			put("pref_input_language", new JSONObject().put("t", "int").put("v", getInputLanguage()));
 			put("pref_input_mode", new JSONObject().put("t", "int").put("v", getInputMode()));
 			put("pref_text_case", new JSONObject().put("t", "int").put("v", getTextCase()));

@@ -12,6 +12,7 @@ import androidx.annotation.WorkerThread;
 import java.util.ArrayList;
 
 import io.github.sspanak.tt9.R;
+import io.github.sspanak.tt9.commands.CmdAutoAddWord;
 import io.github.sspanak.tt9.db.words.DictionaryLoader;
 import io.github.sspanak.tt9.ime.helpers.SuggestionOps;
 import io.github.sspanak.tt9.ime.modes.InputModeKind;
@@ -23,6 +24,7 @@ import io.github.sspanak.tt9.util.sys.Clipboard;
 
 abstract public class SuggestionHandler extends TypingHandler {
 	@Nullable private Handler suggestionHandler;
+	@NonNull protected final CmdAutoAddWord autoAddWord = new CmdAutoAddWord();
 
 
 	@Override
@@ -72,6 +74,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 		);
 		mInputMode.determineNextWordTextCase(surroundingText[0], -1);
 		mindReader.setContext(mInputMode, mLanguage, surroundingText, lastWord);
+		autoAddWord.run(getFinalContext(), lastWord, surroundingText[0]);
 
 		return surroundingText;
 	}
@@ -102,6 +105,7 @@ abstract public class SuggestionHandler extends TypingHandler {
 			updateShiftState(surroundingText[0], false, false);
 			resetKeyRepeat();
 			guessNextWord(surroundingText, word);
+			autoAddWord.run(getFinalContext(), word, surroundingText[0]);
 		}
 
 		if (!Characters.getSpace(mLanguage).equals(word)) {

@@ -11,7 +11,6 @@ import androidx.annotation.Nullable;
 import io.github.sspanak.tt9.hacks.InputType;
 import io.github.sspanak.tt9.ime.modes.InputMode;
 import io.github.sspanak.tt9.languages.Language;
-import io.github.sspanak.tt9.languages.LanguageKind;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
 import io.github.sspanak.tt9.util.Text;
 
@@ -122,15 +121,8 @@ public class TextField extends InputField {
 	 */
 	@NonNull
 	public String[] getSurroundingWordParts(@Nullable Language language) {
-		// Hebrew and Ukrainian use the respective special characters as letters
-		boolean keepApostrophe = LanguageKind.isHebrew(language) || LanguageKind.isUkrainian(language);
-		boolean keepQuote = LanguageKind.isHebrew(language);
-
-		final Text textBefore = getTextBeforeCursor(language, 50);
-		final Text textAfter = getTextAfterCursor(language, 50);
-
-		final String wordBefore = textBefore.subStringEndingAlphanumeric(keepApostrophe, keepQuote);
-		final String wordAfter = textAfter.subStringStartingAlphanumeric(keepApostrophe, keepQuote);
+		final String wordBefore = getTextBeforeCursor(language, 50).subStringEndingWord();
+		final String wordAfter = getTextAfterCursor(language, 50).subStringStartingWord();
 
 		return new String[] { wordBefore,  wordAfter };
 	}
