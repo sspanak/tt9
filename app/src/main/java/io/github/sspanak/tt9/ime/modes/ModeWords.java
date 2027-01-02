@@ -490,9 +490,21 @@ class ModeWords extends ModeCheonjiin {
 		return changed;
 	}
 
+	/**
+	 * Preserves the text case selected by the user for the next word. If they have changed it while
+	 * typing a word, it applies only to that word. Otherwise, in compound words like: "L'art", it would
+	 * also affect the second part, producing: "L'Art".
+	 */
 	@Override
 	public void skipNextTextCaseDetection() {
-		autoTextCase.skipNext();
+		final boolean isTypingWord =
+			!suggestions.isEmpty()
+			&& !seq.isAnySpecialCharSequence(digitSequence)
+			&& !seq.startsWithEmojiSequence(digitSequence);
+
+		if (!isTypingWord) {
+			autoTextCase.skipNext();
+		}
 	}
 
 
