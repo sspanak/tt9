@@ -16,11 +16,14 @@ import io.github.sspanak.tt9.ime.modes.InputMode;
 import io.github.sspanak.tt9.languages.Language;
 import io.github.sspanak.tt9.preferences.settings.SettingsStore;
 import io.github.sspanak.tt9.util.HighlightedText;
+import io.github.sspanak.tt9.util.Logger;
 import io.github.sspanak.tt9.util.Text;
 import io.github.sspanak.tt9.util.Timer;
 import io.github.sspanak.tt9.util.sys.DeviceInfo;
 
 public class AppHacks {
+	private final static String LOG_TAG = AppHacks.class.getSimpleName();
+
 	private final static String TYPING_SESSION_TIMER = "TYPING_SESSION_TIMER";
 	private boolean previousWasMessengerChat = false;
 
@@ -45,6 +48,9 @@ public class AppHacks {
 	 */
 	public void onBeforeStart(@NonNull InputMethodService ims, @NonNull SettingsStore settings, @Nullable Language language, @Nullable EditorInfo field, @NonNull InputMode inputMode, @NonNull SuggestionOps suggestionOps, boolean restarting) {
 		acceptComposingTextOnCursorReset(inputMode, suggestionOps, new TextField(ims, settings, field));
+		if (textField != null && textField.equals(ims.getCurrentInputConnection(), field)) {
+			discardLostComposingText(inputMode, suggestionOps);
+		}
 		mitigateRestartOnKeypressComposingTextCorruption(ims, settings, language, field, restarting);
 		resetMessengerPadding(ims, settings, field);
 	}
@@ -268,6 +274,28 @@ public class AppHacks {
 		}
 
 		return false;
+	}
+
+
+	/**
+	 * When the user selects an item from an autocomplete list inside the app (e.g. a "/command" or
+	 * a "@mention"), the app replaces the word we are composing, without clearing the text field. This
+	 * leaves the InputMode and the suggestions with the old word, and the next key press would continue
+	 * it. Here, we detect such situations and forget the old word, leaving the text in the app as-is.
+	 */
+	public boolean discardLostComposingText(@NonNull InputMode inputMode, @NonNull SuggestionOps suggestionOps) {
+		if (textField == null || !textField.isComposingTextLost()) {
+			return false;
+		}
+
+		Logger.d(LOG_TAG, "The app has replaced the composing text. Resetting the typing state.");
+
+		textField.discardComposingText();
+		suggestionOps.cancelDelayedAccept();
+		suggestionOps.set(null);
+		inputMode.reset();
+
+		return true;
 	}
 
 

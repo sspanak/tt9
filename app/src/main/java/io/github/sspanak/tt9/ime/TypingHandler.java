@@ -478,6 +478,15 @@ public abstract class TypingHandler extends KeyPadHandler {
 			return;
 		}
 
+		// If the app has replaced the word being composed (e.g. the user has selected an item from the
+		// app's own autocomplete list), forget it. Otherwise, the next key press would continue it.
+		if (CursorOps.isComposingRegionMissing(candidatesStart, candidatesEnd) && appHacks.discardLostComposingText(mInputMode, suggestionOps)) {
+			stopWaitingForSpaceTrimKey();
+			mindReader.clearContext();
+			updateShiftStateDebounced(null, true, false);
+			return;
+		}
+
 		// Prevent deleting a space using the left arrow key, if the user has moved the cursor to another
 		// location. This prevents undesired deletion of the space, in the middle of the text.
 		if (CursorOps.isMovedFar(newSelStart, newSelEnd, oldSelStart, oldSelEnd)) {
