@@ -59,11 +59,6 @@ public class TextSelection {
 	}
 
 
-	public int length() {
-		return Math.abs(currentEnd - currentStart);
-	}
-
-
 	public void selectAll() {
 		InputConnection connection = getConnection();
 		if (connection != null) {

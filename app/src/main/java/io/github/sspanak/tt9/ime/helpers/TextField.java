@@ -178,6 +178,32 @@ public class TextField extends InputField {
 
 
 	/**
+	 * Deletes the selected text by replacing it with nothing, the same way typing over it would do.
+	 * Do not clear the selection and then delete the characters before the cursor instead. Some apps
+	 * have indivisible blocks of text (e.g. "/commands" or "@mentions"), which get selected again when
+	 * deleting backwards into them, making it impossible to ever delete them.
+	 */
+	public void deleteSelectedText() {
+		InputConnection connection = getConnection();
+		if (connection == null) {
+			return;
+		}
+
+		composingText = "";
+
+		if (isNonText) {
+			sendDownUpKeyEvents(KeyEvent.KEYCODE_DEL);
+			return;
+		}
+
+		connection.beginBatchEdit();
+		connection.finishComposingText(); // otherwise, commitText() would replace the composing text, not the selection
+		connection.commitText("", 1);
+		connection.endBatchEdit();
+	}
+
+
+	/**
 	 * deletePrecedingSpace
 	 * Deletes the space before the given word. The word must be before the cursor.
 	 * No action is taken when there is no such word.
