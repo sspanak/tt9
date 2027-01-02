@@ -84,6 +84,7 @@ public class SettingsBackup extends SettingsStatic {
 			put("show_suggestions_abc", new JSONObject().put("t", "boolean").put("v", getShowSuggestions()));
 			put("pref_predict_word_pairs", new JSONObject().put("t", "boolean").put("v", getPredictWordPairs()));
 			put("pref_predict_top_words", new JSONObject().put("t", "boolean").put("v", getPredictTopWords()));
+			put("pref_rank_words_by_usage", new JSONObject().put("t", "boolean").put("v", prefs.getBoolean("pref_rank_words_by_usage", false)));
 			put("pref_predictive_mode", new JSONObject().put("t", "boolean").put("v", getPredictiveMode()));
 			put(DropDownOneKeyEmoji.NAME, new JSONObject().put("t", "string").put("v", getOneKeyEmojiMode().toString())); // double-check this
 			put(DropDownZeroKeyCharacter.NAME, new JSONObject().put("t", "string").put("v", getDoubleZeroChar()));

@@ -38,6 +38,8 @@
 	<string name="pref_numpad_width">Ширина</string>
 	<string name="pref_one_key_emoji_simple">Кратък списък</string>
 	<string name="pref_predict_top_words_summary">Запомня често използваните думи, за да подобри точността на предложенията.</string>
+	<string name="pref_rank_words_by_usage">Подреждане на думите по употреба</string>
+	<string name="pref_rank_words_by_usage_summary">Предлагай първо думата, която пишеш най-често, вместо последно избраната.</string>
 	<string name="pref_predict_word_pairs">Запомняне на двойки думи</string>
 	<string name="pref_predict_word_pairs_summary">Запомняй често ползвани фрази, за по-точно подсказване на думи.</string>
 	<string name="pref_predictive_auto_accept">Автоматичен избор на думи</string>

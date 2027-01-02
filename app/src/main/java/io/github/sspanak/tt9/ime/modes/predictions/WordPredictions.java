@@ -266,19 +266,29 @@ public class WordPredictions extends Predictions {
 	 */
 	public void onAccept(String word, String sequence, boolean isSpecialCharSequence, @Nullable String previousSequence) {
 		lastAcceptedWord = word;
-		if (
-			word == null
-			// If the word is the first suggestion, we have already guessed it right, and it makes no
-			// sense to store it as a popular pair or increase its priority. However, if the stem has been
-			// set using word filtering, the user has probably tried to search for a word that has not been
-			// displayed at the beginning. In this case, we process it after all.
-			|| (!words.isEmpty() && words.get(0).equals(word) && stem.isEmpty())
-		) {
+
+		if (word == null) {
+			return;
+		}
+
+		// If the word is the first suggestion, we have already guessed it right, and it makes no
+		// sense to store it as a popular pair or increase its priority. However, if the stem has been
+		// set using word filtering, the user has probably tried to search for a word that has not been
+		// displayed at the beginning. In this case, we process it after all.
+		if (!words.isEmpty() && words.get(0).equals(word) && stem.isEmpty()) {
+			// When ranking by usage, every use counts, including the uses of the top word.
+			incrementWordFrequency(word, sequence);
 			return;
 		}
 
 		pairWithPreviousWord(word, sequence, previousSequence);
-		if (!isSpecialCharSequence) {
+		if (isSpecialCharSequence) {
+			return;
+		}
+
+		if (settings.getRankWordsByUsage()) {
+			incrementWordFrequency(word, sequence);
+		} else {
 			makeTopWord(word, sequence);
 		}
 	}
@@ -291,6 +301,18 @@ public class WordPredictions extends Predictions {
 	protected void makeTopWord(String word, String sequence) {
 		if (settings.getPredictTopWords() && !word.equals(lastEnforcedTopWord)) {
 			DataStore.makeTopWord(language, word, sequence);
+		}
+	}
+
+
+	/**
+	 * Increases the frequency of the given word by one usage, but only when ranking by usage is enabled.
+	 * Unlike makeTopWord(), the word is counted even when we have enforced it because it is in
+	 * a popular word pair, because the user has still typed it.
+	 */
+	protected void incrementWordFrequency(String word, String sequence) {
+		if (settings.getRankWordsByUsage()) {
+			DataStore.incrementWordFrequency(language, word, sequence);
 		}
 	}
 

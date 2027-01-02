@@ -62,6 +62,8 @@
 	<string name="pref_numpad_width">Genişlik</string>
 	<string name="pref_one_key_emoji_simple">Kısa liste</string>
 	<string name="pref_predict_top_words_summary">Önerilerin doğruluğunu artırmak için sık kullanılan kelimeleri hatırlar.</string>
+	<string name="pref_rank_words_by_usage">Kelimeleri kullanıma göre sırala</string>
+	<string name="pref_rank_words_by_usage_summary">Son seçtiğiniz kelime yerine en sık yazdığınız kelimeyi önce önerir.</string>
 	<string name="pref_predict_word_pairs">Kelime çiftlerini öğren</string>
 	<string name="pref_predict_word_pairs_summary">Öneri doğruluğunu artırmak için sık kullanılan ifadeleri hatırla.</string>
 	<string name="pref_predictive_auto_accept">Otomatik kelime seçimi</string>

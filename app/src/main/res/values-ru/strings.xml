@@ -41,6 +41,8 @@
 	<string name="pref_numpad_width">Ширина</string>
 	<string name="pref_one_key_emoji_simple">Краткий список</string>
 	<string name="pref_predict_top_words_summary">Запоминает часто используемые слова для повышения точности подсказок.</string>
+	<string name="pref_rank_words_by_usage">Сортировать слова по частоте использования</string>
+	<string name="pref_rank_words_by_usage_summary">Предлагает первым слово, которое вы набираете чаще всего, а не последнее выбранное.</string>
 	<string name="pref_predict_word_pairs">Запоминать пары слов</string>
 	<string name="pref_predict_word_pairs_summary">Запоминать часто используемые фразы для улучшения предложений слов.</string>
 	<string name="pref_predictive_auto_accept">Автоматический выбор слов</string>
